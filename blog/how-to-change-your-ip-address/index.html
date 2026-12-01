@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var d=document.documentElement;var t;try{t=localStorage.getItem('ymi-theme');}catch(e){}d.dataset.theme=(t==='dark')?'dark':'light';window.toggleTheme=function(){var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('ymi-theme',n);}catch(e){}var b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',n==='dark');}};}());</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Change Your IP Address (Public and Private) | YesMyIP.com</title>
+<meta name="description" content="Learn how to change your IP address: switch networks, restart your router, ask your provider or use a VPN, then confirm the change worked.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yesmyip.com/blog/how-to-change-your-ip-address/">
+<meta property="og:image" content="https://yesmyip.com/assets/og-image.png">
+<meta property="og:site_name" content="YesMyIP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to Change Your IP Address (Public and Private)">
+<meta name="twitter:description" content="Learn how to change your IP address: switch networks, restart your router, ask your provider or use a VPN, then confirm the change worked.">
+<meta name="twitter:image" content="https://yesmyip.com/assets/og-image.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yesmyip.com/blog/how-to-change-your-ip-address/">
+<meta property="og:title" content="How to Change Your IP Address (Public and Private)">
+<meta property="og:description" content="Learn how to change your IP address: switch networks, restart your router, ask your provider or use a VPN, then confirm the change worked.">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<style>
+:root{--bg:#f4f6fb;--s1:#ffffff;--s2:#eef1f7;--s3:#e3e8f1;--border:rgba(15,23,42,.10);--border2:rgba(15,23,42,.16);--cyan:#0277a8;--cd:rgba(2,119,168,.10);--green:#0a8f4f;--gd:rgba(10,143,79,.10);--red:#dc2640;--rd:rgba(220,38,64,.10);--orange:#c2700a;--od:rgba(194,112,10,.12);--purple:#6741d9;--pd:rgba(103,65,217,.12);--amber:#b06f00;--text:#16202e;--t2:#55617a;--t3:#6c7689;--danger-text:#c01530;--warn-text:#b45309;--ok-text:#0a8f4f;--nav-bg:rgba(255,255,255,.92);--overlay-bg:rgba(255,255,255,.97);--r:16px;--rsm:10px;color-scheme:light;}[data-theme="dark"]{--bg:#07090f;--s1:#0b0f1c;--s2:#101828;--s3:#141d2e;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);--cyan:#00d4ff;--cd:rgba(0,212,255,.1);--green:#00e676;--red:#ff4757;--orange:#ff9f43;--purple:#845ef7;--text:#dde4f2;--t2:#8292b0;--t3:#3d4f6e;--r:16px;--rsm:10px;--danger-text:#ff8a95;--warn-text:#ffd082;--ok-text:#69f0ae;--nav-bg:rgba(7,9,15,.95);--overlay-bg:rgba(10,14,26,.97);color-scheme:dark;}.theme-toggle{background:none;border:1px solid var(--border);color:var(--text);width:34px;height:30px;border-radius:16px;cursor:pointer;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;padding:0;}.theme-toggle:hover{background:var(--s2);border-color:var(--border2);}.theme-toggle .ti-moon{display:none;}.theme-toggle .ti-sun{display:inline;}[data-theme="dark"] .theme-toggle .ti-sun{display:none;}[data-theme="dark"] .theme-toggle .ti-moon{display:inline;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;font-size:15px;line-height:1.65;min-height:100vh;}
+nav{position:sticky;top:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 20px;height:58px;display:flex;align-items:center;gap:6px;}
+.nav-link{background:none;border:none;color:var(--t2);font-family:Arial,sans-serif;font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;cursor:pointer;transition:all .18s;white-space:nowrap;text-decoration:none;}.nav-link:hover{color:var(--text);background:rgba(255,255,255,.06);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.lang-switcher{display:flex;gap:3px;background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:3px;}
+.lang-btn{background:none;border:none;color:var(--t2);font-family:Arial,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:16px;cursor:pointer;transition:all .2s;text-decoration:none;}.lang-btn.active{background:var(--cyan);color:#000;}
+.shield-btn{background:var(--red);color:white;border:none;font-family:Arial,sans-serif;font-weight:700;font-size:12px;padding:7px 14px;border-radius:20px;cursor:pointer;text-decoration:none;}
+.article-layout{max-width:1060px;margin:0 auto;padding:40px 20px 60px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;}
+.article-sidebar{position:sticky;top:80px;}
+.article-main{min-width:0;}
+@media(max-width:860px){.article-layout{grid-template-columns:1fr;}.article-sidebar{position:static;order:1;}}
+.article h1{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.15;margin-bottom:8px;color:var(--text);}
+.article .meta{font-size:13px;color:var(--t3);margin-bottom:32px;}
+.article h2{font-size:22px;font-weight:700;color:var(--cyan);margin:32px 0 12px;}
+.article h3{font-size:18px;font-weight:700;color:var(--text);margin:24px 0 8px;}
+.article p{margin-bottom:16px;color:var(--t2);line-height:1.75;}
+.article a{color:var(--cyan);text-decoration:underline;}
+.article strong{color:var(--text);}
+.cta-box{background:linear-gradient(135deg,#120a28,#091b30);border:1px solid rgba(123,94,167,.25);border-radius:var(--r);padding:24px;margin:32px 0;text-align:center;}
+.cta-box h3{color:var(--text);margin-bottom:8px;}
+.cta-box p{color:var(--t2);font-size:13px;margin-bottom:16px;}
+.cta-btn{display:inline-block;background:var(--cyan);color:#000;font-weight:700;font-size:14px;padding:12px 28px;border-radius:10px;text-decoration:none;}
+.breadcrumb{font-size:12px;color:var(--t3);margin-bottom:20px;}
+.breadcrumb a{color:var(--t3);text-decoration:none;}.breadcrumb a:hover{color:var(--cyan);}
+footer{background:var(--s1);border-top:1px solid var(--border);padding:36px 20px 20px;text-align:center;color:var(--t3);font-size:13px;}
+footer a{color:var(--t3);text-decoration:none;margin:0 8px;}footer a:hover{color:var(--cyan);}
+@media(max-width:900px){nav .nav-link{display:none;}}
+
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:24px;}
+.footer-brand p{font-size:13px;color:var(--t3);line-height:1.7;}
+.footer-col h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;}.footer-col a{display:block;color:var(--t3);text-decoration:none;font-size:13px;margin-bottom:6px;transition:color .2s;}.footer-col a:hover{color:var(--cyan);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--t3);}
+.footer-legal{display:flex;gap:14px;flex-wrap:wrap;}.footer-legal a{color:var(--t3);text-decoration:none;font-size:12px;}.footer-legal a:hover{color:var(--cyan);}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr;}}
+.cmp-table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:14px;background:var(--s1);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.cmp-table th,.cmp-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;}
+.cmp-table thead th{background:var(--s2);color:var(--text);font-weight:700;}
+.cmp-table th[scope=row]{color:var(--text);font-weight:600;width:30%;}
+.cmp-table td{color:var(--t2);}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none;}
+.cmp-yes{color:var(--ok-text);font-weight:700;}
+.cmp-no{color:var(--danger-text);font-weight:700;}
+.faq-q{font-size:18px;font-weight:700;color:var(--text);margin:22px 0 6px;}
+.faq-a{margin:0 0 16px;color:var(--t2);line-height:1.75;}
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6610691391899378" crossorigin="anonymous"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3Y8679L24"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N3Y8679L24');
+</script>
+</head>
+<body>
+<nav>
+  <a href="/"><img src="/assets/logo.png" style="height:38px;width:auto;" alt="YesMyIP.com"></a>
+  <a class="nav-link" href="/#ip-result">My IP</a>
+  <a class="nav-link" href="/tools/ip-lookup/">IP Lookup</a>
+  <a class="nav-link" href="/#vpn-compare">VPNs</a>
+  <a class="nav-link" href="/blog/">Blog</a>
+  <div class="nav-right">
+    <button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
+    <div class="lang-switcher">
+      <a href="/es/" class="lang-btn">🇪🇸 ES</a>
+      <span class="lang-btn active">🇺🇸 EN</span>
+      <a href="/fr/" class="lang-btn">🇫🇷 FR</a>
+    </div>
+    <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored" class="shield-btn" style="text-decoration:none;">🛡️ Hide My IP</a>
+  </div>
+</nav>
+
+<div class="article-layout">
+  <div class="article-sidebar"><div style="background:var(--s1,#0b0f1c);border:1px solid var(--border,rgba(255,255,255,.07));border-radius:16px;padding:22px;margin-top:36px;">
+    <div style="font-size:13px;font-weight:700;color:var(--text,#dde4f2);margin-bottom:14px;">📚 More Articles</div>
+    <a href="/blog/best-vpns-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best VPNs of 2026</a>
+    <a href="/blog/nordvpn-review-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">NordVPN Review 2026</a>
+    <a href="/blog/best-vpns-for-netflix-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best VPNs for Netflix</a>
+    <a href="/blog/what-is-a-vpn/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">What Is a VPN?</a>
+    <a href="/blog/vpn-vs-proxy/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">VPN vs Proxy</a>
+    <a href="/blog/best-free-vpns-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best Free VPNs 2026</a>
+    <a href="/blog/is-my-vpn-working/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Is My VPN Working?</a>
+    <a href="/blog/" style="display:block;padding:9px 12px;border-radius:8px;color:var(--cyan,#00d4ff);font-size:13px;text-decoration:none;font-weight:600;">View All Articles →</a>
+  </div>
+  </div>
+  <div class="article-main">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → How to Change Your IP Address</div>
+  <h1>How to Change Your IP Address</h1>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:32px;padding:16px;background:var(--s1,#0b0f1c);border:1px solid var(--border,rgba(255,255,255,.07));border-radius:12px;">
+    <div>
+      <div style="font-weight:700;font-size:14px;color:var(--text,#dde4f2);">YesMyIP Editorial Team</div>
+      <div style="font-size:11px;color:var(--t3,#3d4f6e);margin-top:2px;">December 1, 2026 · 6 min read</div>
+    </div>
+  </div>
+
+        <p>There are plenty of ordinary reasons to want a different IP address: a connection that is misbehaving, a wish for more privacy, or a device on your home network that needs a new address. The good news is that changing it is usually simple. The method depends on which address you mean and how long you want the change to last. This guide walks through each option in plain steps.</p>
+
+        <h2>First: Which IP Address Do You Mean?</h2>
+        <p>Most homes use two kinds of address at once. Your <strong>public IP address</strong> is assigned by your internet provider and is the one websites see. Your <strong>private IP address</strong> is handed out by your router and only matters inside your home network. Our guide to <a href="/blog/public-vs-private-ip-address/">public vs private IP addresses</a> explains the difference in more detail.</p>
+        <p>When people ask how to change their IP, they nearly always mean the public one, so most of this article covers that. The private address has its own section further down.</p>
+
+        <h2>Check Your Current IP Address</h2>
+        <p>Before you change anything, note the address you have now. The <a href="/">YesMyIP homepage</a> shows your public IP as soon as it loads. Write it down or keep the tab open. Without a "before" value you cannot tell whether a change really happened.</p>
+
+        <h2>Ways to Change Your Public IP Address</h2>
+        <table class="cmp-table">
+          <thead><tr><th scope="col">Method</th><th scope="col">What changes</th><th scope="col">Good for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Switch networks</th><td>You use the public IP of the other network</td><td>A quick, temporary change</td></tr>
+            <tr><th scope="row">Restart your router</th><td>Your provider may assign a new address</td><td>Refreshing a dynamic address</td></tr>
+            <tr><th scope="row">Ask your provider</th><td>The provider assigns a different address</td><td>When a restart does not help</td></tr>
+            <tr><th scope="row">Use a VPN</th><td>Sites see the VPN server's address</td><td>Privacy on any network</td></tr>
+            <tr><th scope="row">Proxy or Tor</th><td>Sites see the proxy or exit relay address</td><td>A single app or browser</td></tr>
+          </tbody>
+        </table>
+
+        <h3>1. Switch to a Different Network</h3>
+        <p>Your public IP belongs to the network you are connected to, not to your device. Move your phone from Wi-Fi to mobile data, or connect your laptop to a phone hotspot, and you are instantly using a different public address. On mobile data, turning airplane mode on and off again may also give you a new address. When you return to your home Wi-Fi, your home address comes back.</p>
+
+        <h3>2. Restart Your Router</h3>
+        <p>Most home connections use a dynamic address, which the provider lends to your router for a period of time. Restarting the router makes it ask for an address again, and sometimes it receives a different one.</p>
+        <ol>
+          <li>Note your current public IP.</li>
+          <li>Unplug the router (and the modem, if it is a separate box) from power.</li>
+          <li>Wait a few minutes. A longer wait makes a new address more likely.</li>
+          <li>Plug everything back in and wait for the connection to return.</li>
+          <li>Check your IP again and compare.</li>
+        </ol>
+        <p>This does not always work. Providers often hand the same address back, and if you have a static address it will not change at all. See <a href="/blog/static-vs-dynamic-ip-address/">static vs dynamic IP addresses</a> to work out which type you have.</p>
+
+        <h3>3. Ask Your Internet Provider</h3>
+        <p>Your provider controls which address your connection receives, so it can assign a different one. If a restart keeps returning the same address and you have a real reason to need a new one, contacting support is the direct route. Some providers also offer a static address on request for people who need one that never changes.</p>
+
+        <h3>4. Use a VPN</h3>
+        <p>A VPN sends your traffic through an encrypted tunnel to a server run by the VPN company. Websites then see the server's address instead of yours, and you can usually choose which country that server is in. Unlike a router restart, this works the same way on home Wi-Fi, mobile data and public hotspots, and you can switch it on and off whenever you like.</p>
+        <p>Services such as <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored"><strong>NordVPN</strong></a> and <a href="https://get.surfshark.net/aff_c?offer_id=2065&aff_id=46178" target="_blank" rel="nofollow noopener"><strong>Surfshark</strong></a> offer apps for computers and phones, so the change is a matter of installing the app and pressing connect. If you are not sure which kind of service suits you, the <a href="/tools/vpn-quiz/">VPN quiz</a> can narrow it down.</p>
+
+        <h3>5. Use a Proxy or Tor</h3>
+        <p>A proxy passes traffic from one app, usually your browser, through another server, so sites see that server's address. Many proxies do not encrypt your traffic, and the rest of your device keeps using your normal address. Tor Browser sends your browsing through several volunteer-run relays, and sites see the address of the last one. It is built for anonymity, and pages tend to load more slowly as a result.</p>
+
+        <h2>How to Change Your Private (Local) IP Address</h2>
+        <p>Your private address is assigned by your router, so changing it has no effect on what websites see. It can still be useful, for example to fix an address conflict between two devices or to give a printer an address that stays put.</p>
+        <ul>
+          <li><strong>Get a fresh address automatically:</strong> turn Wi-Fi off and on again, or restart the device. It asks the router for an address again and may receive a different one.</li>
+          <li><strong>Set one by hand:</strong> open the network settings for your Wi-Fi or Ethernet connection, switch the IP setting from automatic (DHCP) to manual, and enter an address in the same range your router uses that no other device has.</li>
+          <li><strong>Reserve one in the router:</strong> many routers let you tie a fixed private address to a specific device from their settings page, which avoids conflicts.</li>
+        </ul>
+
+        <h2>Confirm the Change Worked</h2>
+        <p>Reload the <a href="/">homepage</a> and compare the address with the one you noted earlier. To see the provider and approximate location attached to the new address, paste it into the <a href="/tools/ip-lookup/">IP lookup tool</a>. If you used a VPN, the provider shown should be the VPN's network and not your own. Our guide <a href="/blog/is-my-vpn-working/">Is My VPN Working?</a> covers the extra checks worth running.</p>
+
+  <div class="cta-box">
+    <h3>🛡️ Hide Your IP Address</h3>
+    <p>A VPN replaces the IP address websites see with the address of a VPN server.</p>
+    <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored" class="cta-btn">Get NordVPN →</a>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-q">Does restarting my router change my IP address?</div>
+  <p class="faq-a">Sometimes. If your provider gives you a dynamic address, restarting the router can lead to a new one, but the provider often hands the same address back. Leaving the router unplugged for longer makes a change more likely, though it is never guaranteed. If you have a static address, restarting changes nothing.</p>
+  <div class="faq-q">Does a VPN change my IP address?</div>
+  <p class="faq-a">A VPN changes the address that websites and apps see. Your traffic goes through a VPN server, so they see that server's address instead of the one your provider assigned. The address from your provider stays the same in the background and comes back into view when you disconnect.</p>
+  <div class="faq-q">Is changing my public IP the same as changing my private IP?</div>
+  <p class="faq-a">No. Your public IP is assigned by your internet provider and is what websites see. Your private IP is assigned by your router and is only used inside your home network. Changing one does not change the other.</p>
+  <div class="faq-q">How do I know if my IP address really changed?</div>
+  <p class="faq-a">Write down your public IP address before you start, make the change, then check again. If the two addresses are different, the change worked. If they match, your provider gave you the same address back or the VPN is not connected.</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does restarting my router change my IP address?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. If your provider gives you a dynamic address, restarting the router can lead to a new one, but the provider often hands the same address back. Leaving the router unplugged for longer makes a change more likely, though it is never guaranteed. If you have a static address, restarting changes nothing."}},
+{"@type":"Question","name":"Does a VPN change my IP address?","acceptedAnswer":{"@type":"Answer","text":"A VPN changes the address that websites and apps see. Your traffic goes through a VPN server, so they see that server's address instead of the one your provider assigned. The address from your provider stays the same in the background and comes back into view when you disconnect."}},
+{"@type":"Question","name":"Is changing my public IP the same as changing my private IP?","acceptedAnswer":{"@type":"Answer","text":"No. Your public IP is assigned by your internet provider and is what websites see. Your private IP is assigned by your router and is only used inside your home network. Changing one does not change the other."}},
+{"@type":"Question","name":"How do I know if my IP address really changed?","acceptedAnswer":{"@type":"Answer","text":"Write down your public IP address before you start, make the change, then check again. If the two addresses are different, the change worked. If they match, your provider gave you the same address back or the VPN is not connected."}}
+]}
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/"><img src="/assets/logo.png" style="height:38px;width:auto;vertical-align:middle;" alt="YesMyIP.com"></a>
+        <p>The fastest way to check your IP, run security tools, and find the best VPN. This site earns affiliate commissions from VPN purchases.</p>
+        <p style="margin-top:8px;font-size:12px;opacity:.4;">© 2026 Maestro Media Group · All Rights Reserved</p>
+      </div>
+      <div class="footer-col"><h4>Tools</h4><a href="/">My IP Address</a><a href="/tools/ip-lookup/">IP Lookup</a><a href="https://fast.com" target="_blank" rel="nofollow noopener">Speed Test</a><a href="https://haveibeenpwned.com" target="_blank" rel="nofollow noopener">Breach Check</a><a href="/tools/vpn-quiz/">VPN Quiz</a></div>
+      <div class="footer-col"><h4>VPNs</h4><a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored">NordVPN</a><a href="https://expressvpn.com" target="_blank" rel="nofollow noopener">ExpressVPN</a><a href="https://get.surfshark.net/aff_c?offer_id=2065&aff_id=46178" target="_blank" rel="nofollow noopener">Surfshark</a><a href="https://cyberghostvpn.com" target="_blank" rel="nofollow noopener">CyberGhost</a><a href="/#vpn-compare">VPN Comparison</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="/en/legal/privacy-policy/">Privacy Policy</a><a href="/en/legal/terms/">Terms of Use</a><a href="/en/legal/affiliate-disclosure/">Affiliate Disclosure</a><a href="/en/legal/contact/">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/es/" style="font-size:13px;color:var(--t3);text-decoration:none;">🇪🇸 Español</a>
+        <span style="font-size:13px;color:var(--cyan);">🇺🇸 English</span>
+        <a href="/fr/" style="font-size:13px;color:var(--t3);text-decoration:none;">🇫🇷 Français</a>
+      </div>
+      <div class="footer-legal"><a href="/en/legal/privacy-policy/">Privacy</a><a href="/en/legal/terms/">Terms</a><a href="/en/legal/affiliate-disclosure/">Affiliates</a><a href="/en/legal/contact/">Contact</a></div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
