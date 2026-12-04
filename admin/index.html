@@ -1030,13 +1030,14 @@ CONTENT:
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-5-5',
+        thinking: { type: 'between_tools' },
         max_tokens: 1000,
         messages: [{ role: 'user', content: prompt }]
       })
     });
     const data = await response.json();
-    const text = data.content[0].text;
+    const text = data.content?.find((b) => b.type === 'text')?.text || '';
     
     // Parse response
     const subjectMatch = text.match(/SUBJECT:\s*(.+)/);
