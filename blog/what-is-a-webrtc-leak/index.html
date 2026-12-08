@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var d=document.documentElement;var t;try{t=localStorage.getItem('ymi-theme');}catch(e){}d.dataset.theme=(t==='dark')?'dark':'light';window.toggleTheme=function(){var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('ymi-theme',n);}catch(e){}var b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',n==='dark');}};}());</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is a WebRTC Leak? How to Check and Stop It | YesMyIP.com</title>
+<meta name="description" content="A WebRTC leak lets a website see your real IP address even with a VPN on. Learn how it happens, how to check for one and how to stop it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yesmyip.com/blog/what-is-a-webrtc-leak/">
+<meta property="og:image" content="https://yesmyip.com/assets/og-image.png">
+<meta property="og:site_name" content="YesMyIP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What Is a WebRTC Leak? How to Check and Stop It">
+<meta name="twitter:description" content="A WebRTC leak lets a website see your real IP address even with a VPN on. Learn how it happens, how to check for one and how to stop it.">
+<meta name="twitter:image" content="https://yesmyip.com/assets/og-image.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yesmyip.com/blog/what-is-a-webrtc-leak/">
+<meta property="og:title" content="What Is a WebRTC Leak? How to Check and Stop It">
+<meta property="og:description" content="A WebRTC leak lets a website see your real IP address even with a VPN on. Learn how it happens, how to check for one and how to stop it.">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<style>
+:root{--bg:#f4f6fb;--s1:#ffffff;--s2:#eef1f7;--s3:#e3e8f1;--border:rgba(15,23,42,.10);--border2:rgba(15,23,42,.16);--cyan:#0277a8;--cd:rgba(2,119,168,.10);--green:#0a8f4f;--gd:rgba(10,143,79,.10);--red:#dc2640;--rd:rgba(220,38,64,.10);--orange:#c2700a;--od:rgba(194,112,10,.12);--purple:#6741d9;--pd:rgba(103,65,217,.12);--amber:#b06f00;--text:#16202e;--t2:#55617a;--t3:#6c7689;--danger-text:#c01530;--warn-text:#b45309;--ok-text:#0a8f4f;--nav-bg:rgba(255,255,255,.92);--overlay-bg:rgba(255,255,255,.97);--r:16px;--rsm:10px;color-scheme:light;}[data-theme="dark"]{--bg:#07090f;--s1:#0b0f1c;--s2:#101828;--s3:#141d2e;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);--cyan:#00d4ff;--cd:rgba(0,212,255,.1);--green:#00e676;--red:#ff4757;--orange:#ff9f43;--purple:#845ef7;--text:#dde4f2;--t2:#8292b0;--t3:#3d4f6e;--r:16px;--rsm:10px;--danger-text:#ff8a95;--warn-text:#ffd082;--ok-text:#69f0ae;--nav-bg:rgba(7,9,15,.95);--overlay-bg:rgba(10,14,26,.97);color-scheme:dark;}.theme-toggle{background:none;border:1px solid var(--border);color:var(--text);width:34px;height:30px;border-radius:16px;cursor:pointer;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;padding:0;}.theme-toggle:hover{background:var(--s2);border-color:var(--border2);}.theme-toggle .ti-moon{display:none;}.theme-toggle .ti-sun{display:inline;}[data-theme="dark"] .theme-toggle .ti-sun{display:none;}[data-theme="dark"] .theme-toggle .ti-moon{display:inline;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;font-size:15px;line-height:1.65;min-height:100vh;}
+nav{position:sticky;top:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 20px;height:58px;display:flex;align-items:center;gap:6px;}
+.nav-link{background:none;border:none;color:var(--t2);font-family:Arial,sans-serif;font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;cursor:pointer;transition:all .18s;white-space:nowrap;text-decoration:none;}.nav-link:hover{color:var(--text);background:rgba(255,255,255,.06);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.lang-switcher{display:flex;gap:3px;background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:3px;}
+.lang-btn{background:none;border:none;color:var(--t2);font-family:Arial,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:16px;cursor:pointer;transition:all .2s;text-decoration:none;}.lang-btn.active{background:var(--cyan);color:#000;}
+.shield-btn{background:var(--red);color:white;border:none;font-family:Arial,sans-serif;font-weight:700;font-size:12px;padding:7px 14px;border-radius:20px;cursor:pointer;text-decoration:none;}
+.article-layout{max-width:1060px;margin:0 auto;padding:40px 20px 60px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;}
+.article-sidebar{position:sticky;top:80px;}
+.article-main{min-width:0;}
+@media(max-width:860px){.article-layout{grid-template-columns:1fr;}.article-sidebar{position:static;order:1;}}
+.article h1{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.15;margin-bottom:8px;color:var(--text);}
+.article .meta{font-size:13px;color:var(--t3);margin-bottom:32px;}
+.article h2{font-size:22px;font-weight:700;color:var(--cyan);margin:32px 0 12px;}
+.article h3{font-size:18px;font-weight:700;color:var(--text);margin:24px 0 8px;}
+.article p{margin-bottom:16px;color:var(--t2);line-height:1.75;}
+.article a{color:var(--cyan);text-decoration:underline;}
+.article strong{color:var(--text);}
+.cta-box{background:linear-gradient(135deg,#120a28,#091b30);border:1px solid rgba(123,94,167,.25);border-radius:var(--r);padding:24px;margin:32px 0;text-align:center;}
+.cta-box h3{color:var(--text);margin-bottom:8px;}
+.cta-box p{color:var(--t2);font-size:13px;margin-bottom:16px;}
+.cta-btn{display:inline-block;background:var(--cyan);color:#000;font-weight:700;font-size:14px;padding:12px 28px;border-radius:10px;text-decoration:none;}
+.breadcrumb{font-size:12px;color:var(--t3);margin-bottom:20px;}
+.breadcrumb a{color:var(--t3);text-decoration:none;}.breadcrumb a:hover{color:var(--cyan);}
+footer{background:var(--s1);border-top:1px solid var(--border);padding:36px 20px 20px;text-align:center;color:var(--t3);font-size:13px;}
+footer a{color:var(--t3);text-decoration:none;margin:0 8px;}footer a:hover{color:var(--cyan);}
+@media(max-width:900px){nav .nav-link{display:none;}}
+
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:24px;}
+.footer-brand p{font-size:13px;color:var(--t3);line-height:1.7;}
+.footer-col h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;}.footer-col a{display:block;color:var(--t3);text-decoration:none;font-size:13px;margin-bottom:6px;transition:color .2s;}.footer-col a:hover{color:var(--cyan);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--t3);}
+.footer-legal{display:flex;gap:14px;flex-wrap:wrap;}.footer-legal a{color:var(--t3);text-decoration:none;font-size:12px;}.footer-legal a:hover{color:var(--cyan);}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr;}}
+.cmp-table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:14px;background:var(--s1);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.cmp-table th,.cmp-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;}
+.cmp-table thead th{background:var(--s2);color:var(--text);font-weight:700;}
+.cmp-table th[scope=row]{color:var(--text);font-weight:600;width:30%;}
+.cmp-table td{color:var(--t2);}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none;}
+.cmp-yes{color:var(--ok-text);font-weight:700;}
+.cmp-no{color:var(--danger-text);font-weight:700;}
+.faq-q{font-size:18px;font-weight:700;color:var(--text);margin:22px 0 6px;}
+.faq-a{margin:0 0 16px;color:var(--t2);line-height:1.75;}
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6610691391899378" crossorigin="anonymous"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3Y8679L24"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N3Y8679L24');
+</script>
+</head>
+<body>
+<nav>
+  <a href="/"><img src="/assets/logo.png" style="height:38px;width:auto;" alt="YesMyIP.com"></a>
+  <a class="nav-link" href="/#ip-result">My IP</a>
+  <a class="nav-link" href="/tools/ip-lookup/">IP Lookup</a>
+  <a class="nav-link" href="/#vpn-compare">VPNs</a>
+  <a class="nav-link" href="/blog/">Blog</a>
+  <div class="nav-right">
+    <button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
+    <div class="lang-switcher">
+      <a href="/es/" class="lang-btn">🇪🇸 ES</a>
+      <span class="lang-btn active">🇺🇸 EN</span>
+      <a href="/fr/" class="lang-btn">🇫🇷 FR</a>
+    </div>
+    <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored" class="shield-btn" style="text-decoration:none;">🛡️ Hide My IP</a>
+  </div>
+</nav>
+
+<div class="article-layout">
+  <div class="article-sidebar"><div style="background:var(--s1,#0b0f1c);border:1px solid var(--border,rgba(255,255,255,.07));border-radius:16px;padding:22px;margin-top:36px;">
+    <div style="font-size:13px;font-weight:700;color:var(--text,#dde4f2);margin-bottom:14px;">📚 More Articles</div>
+    <a href="/blog/best-vpns-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best VPNs of 2026</a>
+    <a href="/blog/nordvpn-review-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">NordVPN Review 2026</a>
+    <a href="/blog/best-vpns-for-netflix-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best VPNs for Netflix</a>
+    <a href="/blog/what-is-a-vpn/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">What Is a VPN?</a>
+    <a href="/blog/vpn-vs-proxy/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">VPN vs Proxy</a>
+    <a href="/blog/best-free-vpns-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best Free VPNs 2026</a>
+    <a href="/blog/is-my-vpn-working/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Is My VPN Working?</a>
+    <a href="/blog/" style="display:block;padding:9px 12px;border-radius:8px;color:var(--cyan,#00d4ff);font-size:13px;text-decoration:none;font-weight:600;">View All Articles →</a>
+  </div>
+  </div>
+  <div class="article-main">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → What Is a WebRTC Leak</div>
+  <h1>What Is a WebRTC Leak and How to Stop It</h1>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:32px;padding:16px;background:var(--s1,#0b0f1c);border:1px solid var(--border,rgba(255,255,255,.07));border-radius:12px;">
+    <div>
+      <div style="font-weight:700;font-size:14px;color:var(--text,#dde4f2);">YesMyIP Editorial Team</div>
+      <div style="font-size:11px;color:var(--t3,#3d4f6e);margin-top:2px;">December 8, 2026 · 5 min read</div>
+    </div>
+  </div>
+
+        <p>You turn on a VPN, check your IP address, and see a new one. It looks like the job is done. Yet a feature built into your browser can still hand your real IP address to a website that asks for it in the right way. That is a WebRTC leak. This guide explains what WebRTC is, why it can reveal your address, how to check your own browser, and what to change if you find a leak.</p>
+
+        <h2>What WebRTC Is</h2>
+        <p><strong>WebRTC</strong> stands for Web Real-Time Communication. It is a technology built into modern browsers, including Chrome, Firefox, Edge and Safari, that lets web pages carry live audio, video and data. It is the reason you can join a video call or share your screen from a browser tab without installing a separate program.</p>
+        <p>To keep calls smooth, WebRTC tries to connect two devices to each other as directly as possible instead of passing everything through a server in the middle. That goal is what creates the privacy problem.</p>
+
+        <h2>How a WebRTC Leak Happens</h2>
+        <p>Before two devices can talk directly, each one has to work out which addresses the other side could use to reach it. The browser gathers a list of these possible addresses, called <strong>candidates</strong>. The list can include:</p>
+        <ul>
+        <li><strong>Local addresses</strong> from the network connections on your device, such as your Wi-Fi adapter.</li>
+        <li><strong>Your public address</strong>, which the browser discovers by asking a helper server on the internet, known as a STUN server, what address the request came from.</li>
+        </ul>
+        <p>A web page can start this process with a few lines of JavaScript and read the results. It does not need to start a real call, and the browser does not ask for camera or microphone permission, because no camera or microphone is used.</p>
+        <p>If the browser sends that request to the helper server outside your VPN tunnel, the answer contains your real public IP address, the one your internet provider assigned to you. The page can now see it, even though the rest of your traffic shows the VPN's address. This is most common with VPN browser extensions and proxies that only handle ordinary web traffic, because WebRTC's traffic can travel around them.</p>
+
+        <h2>What a Leak Reveals</h2>
+        <p>A WebRTC leak exposes an IP address, not your files, passwords or browsing history. Still, your real public IP address is the main thing a VPN is meant to hide. With it, a site can estimate your general location, see which internet provider you use, and connect your VPN session to your home connection. Our guide <a href="/blog/what-can-someone-do-with-your-ip-address/">What Someone Can and Cannot Do With Your IP Address</a> covers the limits of that information.</p>
+        <p>WebRTC can also expose the local address your device uses inside your home network. Current versions of the major browsers usually replace this with a random name, and a local address is not reachable from the internet in any case, so the public address is the one that matters.</p>
+
+        <h2>How to Check for a WebRTC Leak</h2>
+        <p>The check takes a couple of minutes and needs no special software.</p>
+        <ol>
+        <li>Disconnect your VPN and open the <a href="/">YesMyIP homepage</a>. Write down the IP address it shows. This is your real public address.</li>
+        <li>Connect your VPN and reload the page. The address should now be different.</li>
+        <li>With the VPN still connected, open our <a href="/blog/is-my-vpn-working/">Is My VPN Working?</a> page, which includes a WebRTC leak check.</li>
+        <li>Compare the results. If the address from step 1 appears anywhere in the WebRTC result, your browser is leaking.</li>
+        </ol>
+        <p>Repeat the check in every browser you use. WebRTC is a browser feature, so one browser can leak while another on the same device does not.</p>
+
+        <h2>How to Stop a WebRTC Leak</h2>
+        <h3>Use a VPN That Covers the Whole Device</h3>
+        <p>A VPN app installed on your device routes all of its traffic through the tunnel, including the requests WebRTC makes. Services such as <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored"><strong>NordVPN</strong></a> and <a href="https://get.surfshark.net/aff_c?offer_id=2065&aff_id=46178" target="_blank" rel="nofollow noopener"><strong>Surfshark</strong></a> work this way. A browser-only extension or a simple proxy is more likely to leave WebRTC outside its protection. If you are choosing between the two approaches, see <a href="/blog/vpn-vs-proxy/">VPN vs Proxy</a>, or take the <a href="/tools/vpn-quiz/">VPN quiz</a> to narrow down your options.</p>
+        <p>Whatever you use, run the check above afterwards. A leak check is the only way to know how your own setup behaves.</p>
+
+        <h3>Change Your Browser Settings</h3>
+        <p>You can also limit or switch off WebRTC in the browser itself. The options differ from one browser to another:</p>
+        <table class="cmp-table">
+        <thead><tr><th scope="col">Browser</th><th scope="col">What you can do</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Firefox</th><td>Type about:config in the address bar, search for media.peerconnection.enabled and set it to false. This turns WebRTC off.</td></tr>
+        <tr><th scope="row">Brave</th><td>Open Settings, go to Privacy and security, and set the WebRTC IP handling policy to "Disable non-proxied UDP".</td></tr>
+        <tr><th scope="row">Chrome and Edge</th><td>There is no simple switch to turn WebRTC off. A browser extension that restricts WebRTC can limit which addresses it shares.</td></tr>
+        </tbody>
+        </table>
+        <p>Only install extensions from a developer you trust, since an extension can see a great deal of what you do in the browser.</p>
+
+        <h2>The Trade-Off of Turning WebRTC Off</h2>
+        <p>Switching WebRTC off completely closes the leak, but it also breaks the things WebRTC is for. Video calls, voice chat and screen sharing that run inside a browser tab may stop working. If you rely on those, a restricting extension or a VPN that keeps WebRTC inside the tunnel is the more practical choice. Another option is to keep one browser with WebRTC switched off for private browsing and a second one for calls.</p>
+
+        <h2>WebRTC Leaks and Other Leaks</h2>
+        <p>A WebRTC leak is one of several ways a VPN connection can reveal more than you expect. A <a href="/blog/what-is-a-dns-leak/">DNS leak</a> exposes the names of the sites you look up, while a WebRTC leak exposes your address itself. They have different causes and different fixes, so it is worth checking for both whenever you set up a VPN on a new device or browser.</p>
+
+  <div class="cta-box">
+    <h3>🛡️ Hide Your IP Address</h3>
+    <p>A VPN sends your traffic through an encrypted tunnel and shows websites a different IP address.</p>
+    <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored" class="cta-btn">Get NordVPN →</a>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-q">What is a WebRTC leak?</div>
+  <p class="faq-a">A WebRTC leak happens when the WebRTC feature in your browser reveals your real IP address to a website even though you are connected to a VPN or proxy. The page uses WebRTC to ask your browser which addresses it can be reached on, and your real public address ends up in the answer.</p>
+  <div class="faq-q">How do I know if I have a WebRTC leak?</div>
+  <p class="faq-a">Note your IP address with the VPN off, then connect the VPN and run a WebRTC leak check. If the check shows the address you noted with the VPN off, your browser is leaking. If it only shows the VPN address, you are fine.</p>
+  <div class="faq-q">Does a VPN stop WebRTC leaks?</div>
+  <p class="faq-a">A VPN app that routes all of your device traffic through its tunnel normally keeps WebRTC requests inside the tunnel too, so websites see the VPN address. Browser extensions and proxies that only handle web traffic are more likely to leak. Run a leak check to confirm how your own setup behaves.</p>
+  <div class="faq-q">Should I disable WebRTC in my browser?</div>
+  <p class="faq-a">Disabling WebRTC removes the leak, but it can also break video calls, voice chat and screen sharing that run in the browser. If you use those features, restrict WebRTC with an extension or use a VPN that keeps it inside the tunnel instead of turning it off.</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a WebRTC leak?","acceptedAnswer":{"@type":"Answer","text":"A WebRTC leak happens when the WebRTC feature in your browser reveals your real IP address to a website even though you are connected to a VPN or proxy. The page uses WebRTC to ask your browser which addresses it can be reached on, and your real public address ends up in the answer."}},
+{"@type":"Question","name":"How do I know if I have a WebRTC leak?","acceptedAnswer":{"@type":"Answer","text":"Note your IP address with the VPN off, then connect the VPN and run a WebRTC leak check. If the check shows the address you noted with the VPN off, your browser is leaking. If it only shows the VPN address, you are fine."}},
+{"@type":"Question","name":"Does a VPN stop WebRTC leaks?","acceptedAnswer":{"@type":"Answer","text":"A VPN app that routes all of your device traffic through its tunnel normally keeps WebRTC requests inside the tunnel too, so websites see the VPN address. Browser extensions and proxies that only handle web traffic are more likely to leak. Run a leak check to confirm how your own setup behaves."}},
+{"@type":"Question","name":"Should I disable WebRTC in my browser?","acceptedAnswer":{"@type":"Answer","text":"Disabling WebRTC removes the leak, but it can also break video calls, voice chat and screen sharing that run in the browser. If you use those features, restrict WebRTC with an extension or use a VPN that keeps it inside the tunnel instead of turning it off."}}
+]}
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/"><img src="/assets/logo.png" style="height:38px;width:auto;vertical-align:middle;" alt="YesMyIP.com"></a>
+        <p>The fastest way to check your IP, run security tools, and find the best VPN. This site earns affiliate commissions from VPN purchases.</p>
+        <p style="margin-top:8px;font-size:12px;opacity:.4;">© 2026 Maestro Media Group · All Rights Reserved</p>
+      </div>
+      <div class="footer-col"><h4>Tools</h4><a href="/">My IP Address</a><a href="/tools/ip-lookup/">IP Lookup</a><a href="https://fast.com" target="_blank" rel="nofollow noopener">Speed Test</a><a href="https://haveibeenpwned.com" target="_blank" rel="nofollow noopener">Breach Check</a><a href="/tools/vpn-quiz/">VPN Quiz</a></div>
+      <div class="footer-col"><h4>VPNs</h4><a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored">NordVPN</a><a href="https://expressvpn.com" target="_blank" rel="nofollow noopener">ExpressVPN</a><a href="https://get.surfshark.net/aff_c?offer_id=2065&aff_id=46178" target="_blank" rel="nofollow noopener">Surfshark</a><a href="https://cyberghostvpn.com" target="_blank" rel="nofollow noopener">CyberGhost</a><a href="/#vpn-compare">VPN Comparison</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="/en/legal/privacy-policy/">Privacy Policy</a><a href="/en/legal/terms/">Terms of Use</a><a href="/en/legal/affiliate-disclosure/">Affiliate Disclosure</a><a href="/en/legal/contact/">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/es/" style="font-size:13px;color:var(--t3);text-decoration:none;">🇪🇸 Español</a>
+        <span style="font-size:13px;color:var(--cyan);">🇺🇸 English</span>
+        <a href="/fr/" style="font-size:13px;color:var(--t3);text-decoration:none;">🇫🇷 Français</a>
+      </div>
+      <div class="footer-legal"><a href="/en/legal/privacy-policy/">Privacy</a><a href="/en/legal/terms/">Terms</a><a href="/en/legal/affiliate-disclosure/">Affiliates</a><a href="/en/legal/contact/">Contact</a></div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
