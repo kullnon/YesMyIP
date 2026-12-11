@@ -24,6 +24,7 @@
   <url><loc>https://yesmyip.com/blog/how-to-change-your-ip-address/</loc><priority>0.7</priority></url>
   <url><loc>https://yesmyip.com/blog/what-is-a-dns-leak/</loc><priority>0.7</priority></url>
   <url><loc>https://yesmyip.com/blog/what-is-a-webrtc-leak/</loc><priority>0.7</priority></url>
+  <url><loc>https://yesmyip.com/blog/is-public-wifi-safe/</loc><priority>0.7</priority></url>
   <url><loc>https://yesmyip.com/es/blog/que-es-una-vpn/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/es/blog/mejores-vpn-netflix-2026/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/es/blog/mi-vpn-funciona/</loc><priority>0.6</priority></url>
@@ -41,6 +42,7 @@
   <url><loc>https://yesmyip.com/es/blog/como-cambiar-tu-direccion-ip/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/es/blog/que-es-una-fuga-de-dns/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/es/blog/que-es-una-fuga-de-webrtc/</loc><priority>0.6</priority></url>
+  <url><loc>https://yesmyip.com/es/blog/es-seguro-el-wifi-publico/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/quest-ce-quun-vpn/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/meilleurs-vpn-netflix-2026/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/mon-vpn-fonctionne/</loc><priority>0.6</priority></url>
@@ -58,6 +60,7 @@
   <url><loc>https://yesmyip.com/fr/blog/comment-changer-votre-adresse-ip/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/quest-ce-quune-fuite-dns/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/quest-ce-quune-fuite-webrtc/</loc><priority>0.6</priority></url>
+  <url><loc>https://yesmyip.com/fr/blog/le-wifi-public-est-il-sur/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/tools/ip-lookup/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yesmyip.com/newsletter/issue-001/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
