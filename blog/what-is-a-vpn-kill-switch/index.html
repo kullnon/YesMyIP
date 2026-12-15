@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var d=document.documentElement;var t;try{t=localStorage.getItem('ymi-theme');}catch(e){}d.dataset.theme=(t==='dark')?'dark':'light';window.toggleTheme=function(){var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('ymi-theme',n);}catch(e){}var b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',n==='dark');}};}());</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is a VPN Kill Switch and Do You Need One? | YesMyIP.com</title>
+<meta name="description" content="A VPN kill switch blocks your internet if the VPN drops, so your real IP never shows. See how it works, the types, and how to test it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yesmyip.com/blog/what-is-a-vpn-kill-switch/">
+<meta property="og:image" content="https://yesmyip.com/assets/og-image.png">
+<meta property="og:site_name" content="YesMyIP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What Is a VPN Kill Switch and Do You Need One?">
+<meta name="twitter:description" content="A VPN kill switch blocks your internet if the VPN drops, so your real IP never shows. See how it works, the types, and how to test it.">
+<meta name="twitter:image" content="https://yesmyip.com/assets/og-image.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yesmyip.com/blog/what-is-a-vpn-kill-switch/">
+<meta property="og:title" content="What Is a VPN Kill Switch and Do You Need One?">
+<meta property="og:description" content="A VPN kill switch blocks your internet if the VPN drops, so your real IP never shows. See how it works, the types, and how to test it.">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<style>
+:root{--bg:#f4f6fb;--s1:#ffffff;--s2:#eef1f7;--s3:#e3e8f1;--border:rgba(15,23,42,.10);--border2:rgba(15,23,42,.16);--cyan:#0277a8;--cd:rgba(2,119,168,.10);--green:#0a8f4f;--gd:rgba(10,143,79,.10);--red:#dc2640;--rd:rgba(220,38,64,.10);--orange:#c2700a;--od:rgba(194,112,10,.12);--purple:#6741d9;--pd:rgba(103,65,217,.12);--amber:#b06f00;--text:#16202e;--t2:#55617a;--t3:#6c7689;--danger-text:#c01530;--warn-text:#b45309;--ok-text:#0a8f4f;--nav-bg:rgba(255,255,255,.92);--overlay-bg:rgba(255,255,255,.97);--r:16px;--rsm:10px;color-scheme:light;}[data-theme="dark"]{--bg:#07090f;--s1:#0b0f1c;--s2:#101828;--s3:#141d2e;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);--cyan:#00d4ff;--cd:rgba(0,212,255,.1);--green:#00e676;--red:#ff4757;--orange:#ff9f43;--purple:#845ef7;--text:#dde4f2;--t2:#8292b0;--t3:#3d4f6e;--r:16px;--rsm:10px;--danger-text:#ff8a95;--warn-text:#ffd082;--ok-text:#69f0ae;--nav-bg:rgba(7,9,15,.95);--overlay-bg:rgba(10,14,26,.97);color-scheme:dark;}.theme-toggle{background:none;border:1px solid var(--border);color:var(--text);width:34px;height:30px;border-radius:16px;cursor:pointer;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;padding:0;}.theme-toggle:hover{background:var(--s2);border-color:var(--border2);}.theme-toggle .ti-moon{display:none;}.theme-toggle .ti-sun{display:inline;}[data-theme="dark"] .theme-toggle .ti-sun{display:none;}[data-theme="dark"] .theme-toggle .ti-moon{display:inline;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;font-size:15px;line-height:1.65;min-height:100vh;}
+nav{position:sticky;top:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 20px;height:58px;display:flex;align-items:center;gap:6px;}
+.nav-link{background:none;border:none;color:var(--t2);font-family:Arial,sans-serif;font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;cursor:pointer;transition:all .18s;white-space:nowrap;text-decoration:none;}.nav-link:hover{color:var(--text);background:rgba(255,255,255,.06);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.lang-switcher{display:flex;gap:3px;background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:3px;}
+.lang-btn{background:none;border:none;color:var(--t2);font-family:Arial,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:16px;cursor:pointer;transition:all .2s;text-decoration:none;}.lang-btn.active{background:var(--cyan);color:#000;}
+.shield-btn{background:var(--red);color:white;border:none;font-family:Arial,sans-serif;font-weight:700;font-size:12px;padding:7px 14px;border-radius:20px;cursor:pointer;text-decoration:none;}
+.article-layout{max-width:1060px;margin:0 auto;padding:40px 20px 60px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;}
+.article-sidebar{position:sticky;top:80px;}
+.article-main{min-width:0;}
+@media(max-width:860px){.article-layout{grid-template-columns:1fr;}.article-sidebar{position:static;order:1;}}
+.article h1{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.15;margin-bottom:8px;color:var(--text);}
+.article .meta{font-size:13px;color:var(--t3);margin-bottom:32px;}
+.article h2{font-size:22px;font-weight:700;color:var(--cyan);margin:32px 0 12px;}
+.article h3{font-size:18px;font-weight:700;color:var(--text);margin:24px 0 8px;}
+.article p{margin-bottom:16px;color:var(--t2);line-height:1.75;}
+.article a{color:var(--cyan);text-decoration:underline;}
+.article strong{color:var(--text);}
+.cta-box{background:linear-gradient(135deg,#120a28,#091b30);border:1px solid rgba(123,94,167,.25);border-radius:var(--r);padding:24px;margin:32px 0;text-align:center;}
+.cta-box h3{color:var(--text);margin-bottom:8px;}
+.cta-box p{color:var(--t2);font-size:13px;margin-bottom:16px;}
+.cta-btn{display:inline-block;background:var(--cyan);color:#000;font-weight:700;font-size:14px;padding:12px 28px;border-radius:10px;text-decoration:none;}
+.breadcrumb{font-size:12px;color:var(--t3);margin-bottom:20px;}
+.breadcrumb a{color:var(--t3);text-decoration:none;}.breadcrumb a:hover{color:var(--cyan);}
+footer{background:var(--s1);border-top:1px solid var(--border);padding:36px 20px 20px;text-align:center;color:var(--t3);font-size:13px;}
+footer a{color:var(--t3);text-decoration:none;margin:0 8px;}footer a:hover{color:var(--cyan);}
+@media(max-width:900px){nav .nav-link{display:none;}}
+
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:24px;}
+.footer-brand p{font-size:13px;color:var(--t3);line-height:1.7;}
+.footer-col h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;}.footer-col a{display:block;color:var(--t3);text-decoration:none;font-size:13px;margin-bottom:6px;transition:color .2s;}.footer-col a:hover{color:var(--cyan);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--t3);}
+.footer-legal{display:flex;gap:14px;flex-wrap:wrap;}.footer-legal a{color:var(--t3);text-decoration:none;font-size:12px;}.footer-legal a:hover{color:var(--cyan);}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr;}}
+.cmp-table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:14px;background:var(--s1);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.cmp-table th,.cmp-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;}
+.cmp-table thead th{background:var(--s2);color:var(--text);font-weight:700;}
+.cmp-table th[scope=row]{color:var(--text);font-weight:600;width:30%;}
+.cmp-table td{color:var(--t2);}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none;}
+.cmp-yes{color:var(--ok-text);font-weight:700;}
+.cmp-no{color:var(--danger-text);font-weight:700;}
+.faq-q{font-size:18px;font-weight:700;color:var(--text);margin:22px 0 6px;}
+.faq-a{margin:0 0 16px;color:var(--t2);line-height:1.75;}
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6610691391899378" crossorigin="anonymous"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3Y8679L24"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N3Y8679L24');
+</script>
+</head>
+<body>
+<nav>
+  <a href="/"><img src="/assets/logo.png" style="height:38px;width:auto;" alt="YesMyIP.com"></a>
+  <a class="nav-link" href="/#ip-result">My IP</a>
+  <a class="nav-link" href="/tools/ip-lookup/">IP Lookup</a>
+  <a class="nav-link" href="/#vpn-compare">VPNs</a>
+  <a class="nav-link" href="/blog/">Blog</a>
+  <div class="nav-right">
+    <button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme"><span class="ti-sun">☀️</span><span class="ti-moon">🌙</span></button>
+    <div class="lang-switcher">
+      <a href="/es/" class="lang-btn">🇪🇸 ES</a>
+      <span class="lang-btn active">🇺🇸 EN</span>
+      <a href="/fr/" class="lang-btn">🇫🇷 FR</a>
+    </div>
+    <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored" class="shield-btn" style="text-decoration:none;">🛡️ Hide My IP</a>
+  </div>
+</nav>
+
+<div class="article-layout">
+  <div class="article-sidebar"><div style="background:var(--s1,#0b0f1c);border:1px solid var(--border,rgba(255,255,255,.07));border-radius:16px;padding:22px;margin-top:36px;">
+    <div style="font-size:13px;font-weight:700;color:var(--text,#dde4f2);margin-bottom:14px;">📚 More Articles</div>
+    <a href="/blog/best-vpns-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best VPNs of 2026</a>
+    <a href="/blog/nordvpn-review-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">NordVPN Review 2026</a>
+    <a href="/blog/best-vpns-for-netflix-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best VPNs for Netflix</a>
+    <a href="/blog/what-is-a-vpn/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">What Is a VPN?</a>
+    <a href="/blog/vpn-vs-proxy/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">VPN vs Proxy</a>
+    <a href="/blog/best-free-vpns-2026/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Best Free VPNs 2026</a>
+    <a href="/blog/is-my-vpn-working/" style="display:block;padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--s2,#101828);color:var(--t2,#8292b0);font-size:13px;text-decoration:none;transition:all .15s;">Is My VPN Working?</a>
+    <a href="/blog/" style="display:block;padding:9px 12px;border-radius:8px;color:var(--cyan,#00d4ff);font-size:13px;text-decoration:none;font-weight:600;">View All Articles →</a>
+  </div>
+  </div>
+  <div class="article-main">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → What Is a VPN Kill Switch</div>
+  <h1>What Is a VPN Kill Switch?</h1>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:32px;padding:16px;background:var(--s1,#0b0f1c);border:1px solid var(--border,rgba(255,255,255,.07));border-radius:12px;">
+    <div>
+      <div style="font-weight:700;font-size:14px;color:var(--text,#dde4f2);">YesMyIP Editorial Team</div>
+      <div style="font-size:11px;color:var(--t3,#3d4f6e);margin-top:2px;">December 15, 2026 · 5 min read</div>
+    </div>
+  </div>
+
+        <p>A VPN only protects you while it is connected. If the connection drops for a few seconds, your device quietly goes back to its normal internet connection, and your real IP address is visible again. A kill switch is the feature that closes that gap. This guide explains what a kill switch does, how it works, the different types, and how to check that yours is doing its job.</p>
+
+        <h2>What a Kill Switch Does</h2>
+        <p>A <strong>VPN kill switch</strong> blocks your internet traffic whenever the VPN connection is not active. Instead of letting your device fall back to the unprotected connection, it stops everything until the VPN is connected again.</p>
+        <p>Without a kill switch, a dropped VPN usually goes unnoticed. Your apps keep working, pages keep loading, and nothing tells you that your traffic is now leaving your device outside the encrypted tunnel. With a kill switch, the internet simply stops for a moment. That pause is the feature working as intended.</p>
+
+        <h2>Why VPN Connections Drop</h2>
+        <p>Short disconnections are normal, even with a reliable <a href="/blog/what-is-a-vpn/">VPN</a>. Common causes include:</p>
+        <ul>
+        <li><strong>Switching networks.</strong> Moving from Wi-Fi to mobile data, or from one Wi-Fi network to another, breaks the existing connection.</li>
+        <li><strong>A weak or unstable signal.</strong> If your internet connection cuts out, the VPN tunnel goes with it.</li>
+        <li><strong>Sleep and wake.</strong> When a laptop or phone wakes up, the internet connection often returns before the VPN has reconnected.</li>
+        <li><strong>Changing VPN servers.</strong> Moving to a different server means closing one tunnel and opening another.</li>
+        <li><strong>A problem on the server side.</strong> The VPN server you are using may restart or become unavailable.</li>
+        <li><strong>App updates or crashes.</strong> If the VPN app closes, the tunnel closes with it.</li>
+        </ul>
+        <p>Most of these gaps last only seconds, but that is long enough for a website, an app or a file-sharing program to see your real IP address.</p>
+
+        <h2>How a Kill Switch Works</h2>
+        <p>The VPN app watches the state of the tunnel. A kill switch then works in one of two ways. Some react to a drop: when the app detects that the tunnel is down, it blocks traffic until the tunnel is back. Others work like a firewall rule that is always in place: traffic is only allowed to leave through the VPN tunnel, so if the tunnel is not there, nothing gets out. The second approach is generally stricter, because it does not depend on the app noticing the drop in time.</p>
+        <p>When the VPN reconnects, traffic flows again automatically. You do not have to do anything.</p>
+
+        <h2>Types of Kill Switch</h2>
+        <table class="cmp-table">
+        <thead><tr><th scope="col">Type</th><th scope="col">What it blocks</th><th scope="col">Good for</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">System-level</th><td>All internet traffic from the device while the VPN is down.</td><td>Full protection with nothing to configure.</td></tr>
+        <tr><th scope="row">App-level</th><td>Only the apps you choose, which are blocked or closed when the VPN drops.</td><td>Protecting a few sensitive apps while the rest stay online.</td></tr>
+        <tr><th scope="row">Always-on (strict)</th><td>All traffic whenever the VPN is not connected, including before you connect and after you disconnect by hand.</td><td>People who never want to be online without the VPN.</td></tr>
+        </tbody>
+        </table>
+        <p>The names vary from one provider to another, and not every app offers every type on every device. Check the settings of your VPN app to see which ones you have.</p>
+        <h3>Kill switches built into your device</h3>
+        <p>Some operating systems have their own version. On Android, the system VPN settings include an <strong>Always-on VPN</strong> option and a <strong>Block connections without VPN</strong> option. Turned on together, they stop the phone from sending traffic outside the VPN, whatever the VPN app itself does.</p>
+
+        <h2>What a Kill Switch Does Not Do</h2>
+        <ul>
+        <li><strong>It does not fix leaks while the VPN is connected.</strong> A <a href="/blog/what-is-a-dns-leak/">DNS leak</a> or a <a href="/blog/what-is-a-webrtc-leak/">WebRTC leak</a> can expose information even when the tunnel is up. Those are separate problems with separate fixes.</li>
+        <li><strong>It may not cover every moment.</strong> A kill switch that only reacts to unexpected drops does nothing when you disconnect by hand, and may not protect the moments after your device starts up and before the VPN app has launched. An always-on type covers those gaps.</li>
+        <li><strong>It can look like a broken connection.</strong> If the VPN cannot reconnect, you stay offline until you fix the connection or turn the kill switch off. It may also block devices on your local network, such as a printer, unless the app has a setting that allows local traffic.</li>
+        <li><strong>It is not always on by default.</strong> In many apps you have to switch it on yourself.</li>
+        </ul>
+
+        <h2>Who Needs a Kill Switch</h2>
+        <p>If you use a VPN for privacy, turn the kill switch on. There is little downside, and it removes the one situation in which a VPN fails silently. It matters most when:</p>
+        <ul>
+        <li>you use <a href="/blog/is-public-wifi-safe/">public Wi-Fi</a>, where connections are unstable and the network belongs to someone else;</li>
+        <li>you leave downloads, uploads or file-sharing apps running in the background;</li>
+        <li>you move between Wi-Fi and mobile data during the day;</li>
+        <li>keeping your IP address hidden matters for your work or your safety.</li>
+        </ul>
+        <p>Most well-known VPN services include one. <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored"><strong>NordVPN</strong></a> and <a href="https://get.surfshark.net/aff_c?offer_id=2065&aff_id=46178" target="_blank" rel="nofollow noopener"><strong>Surfshark</strong></a>, for example, both have a kill switch setting in their apps. If you are still choosing a provider, the <a href="/tools/vpn-quiz/">VPN quiz</a> can help you narrow down the options.</p>
+
+        <h2>How to Turn It On and Test It</h2>
+        <ol>
+        <li><strong>Find the setting.</strong> Open your VPN app's settings and look for Kill Switch. Some apps use another name, such as Network Lock or Always-on VPN.</li>
+        <li><strong>Switch it on</strong> and connect to a VPN server.</li>
+        <li><strong>Note your VPN address.</strong> Open the <a href="/">YesMyIP homepage</a>. It should show the VPN server's IP address, not your own. If it does not, start with <a href="/blog/is-my-vpn-working/">Is My VPN Working?</a></li>
+        <li><strong>Force a drop.</strong> Change to a different VPN server, or move from Wi-Fi to mobile data, and reload the page a few times while the VPN reconnects.</li>
+        <li><strong>Read the result.</strong> The page should either fail to load or show a VPN address. If your real IP address appears at any point, the kill switch is not blocking traffic.</li>
+        </ol>
+        <p>To confirm which address is which, the <a href="/tools/ip-lookup/">IP lookup tool</a> shows the provider behind any IP address. Your real address belongs to your internet provider, and the VPN address belongs to the VPN service or its hosting company.</p>
+
+  <div class="cta-box">
+    <h3>🛡️ Hide Your IP Address</h3>
+    <p>A VPN with a kill switch keeps your real IP address hidden, even if the connection drops.</p>
+    <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored" class="cta-btn">Get NordVPN →</a>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-q">What is a VPN kill switch?</div>
+  <p class="faq-a">A VPN kill switch is a feature that blocks your internet traffic whenever the VPN connection is not active. It stops your device from falling back to its normal connection, so your real IP address and unencrypted traffic are not exposed if the VPN drops.</p>
+  <div class="faq-q">Should I keep the kill switch on all the time?</div>
+  <p class="faq-a">Yes, if you use a VPN for privacy. The only cost is that your internet pauses while the VPN reconnects. Without it, a dropped connection can show your real IP address without any warning.</p>
+  <div class="faq-q">Why does my internet stop working when the kill switch is on?</div>
+  <p class="faq-a">The kill switch blocks all traffic while the VPN is disconnected. If the VPN cannot reconnect, you stay offline. Reconnect the VPN, try another server, or turn the kill switch off if you want to use the internet without the VPN.</p>
+  <div class="faq-q">Does a kill switch stop DNS and WebRTC leaks?</div>
+  <p class="faq-a">No. A kill switch only acts when the VPN connection is down. DNS and WebRTC leaks can happen while the VPN is connected, so they need their own checks and settings.</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a VPN kill switch?","acceptedAnswer":{"@type":"Answer","text":"A VPN kill switch is a feature that blocks your internet traffic whenever the VPN connection is not active. It stops your device from falling back to its normal connection, so your real IP address and unencrypted traffic are not exposed if the VPN drops."}},
+{"@type":"Question","name":"Should I keep the kill switch on all the time?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you use a VPN for privacy. The only cost is that your internet pauses while the VPN reconnects. Without it, a dropped connection can show your real IP address without any warning."}},
+{"@type":"Question","name":"Why does my internet stop working when the kill switch is on?","acceptedAnswer":{"@type":"Answer","text":"The kill switch blocks all traffic while the VPN is disconnected. If the VPN cannot reconnect, you stay offline. Reconnect the VPN, try another server, or turn the kill switch off if you want to use the internet without the VPN."}},
+{"@type":"Question","name":"Does a kill switch stop DNS and WebRTC leaks?","acceptedAnswer":{"@type":"Answer","text":"No. A kill switch only acts when the VPN connection is down. DNS and WebRTC leaks can happen while the VPN is connected, so they need their own checks and settings."}}
+]}
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/"><img src="/assets/logo.png" style="height:38px;width:auto;vertical-align:middle;" alt="YesMyIP.com"></a>
+        <p>The fastest way to check your IP, run security tools, and find the best VPN. This site earns affiliate commissions from VPN purchases.</p>
+        <p style="margin-top:8px;font-size:12px;opacity:.4;">© 2026 Maestro Media Group · All Rights Reserved</p>
+      </div>
+      <div class="footer-col"><h4>Tools</h4><a href="/">My IP Address</a><a href="/tools/ip-lookup/">IP Lookup</a><a href="https://fast.com" target="_blank" rel="nofollow noopener">Speed Test</a><a href="https://haveibeenpwned.com" target="_blank" rel="nofollow noopener">Breach Check</a><a href="/tools/vpn-quiz/">VPN Quiz</a></div>
+      <div class="footer-col"><h4>VPNs</h4><a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=159663&url_id=902" target="_blank" rel="noopener sponsored">NordVPN</a><a href="https://expressvpn.com" target="_blank" rel="nofollow noopener">ExpressVPN</a><a href="https://get.surfshark.net/aff_c?offer_id=2065&aff_id=46178" target="_blank" rel="nofollow noopener">Surfshark</a><a href="https://cyberghostvpn.com" target="_blank" rel="nofollow noopener">CyberGhost</a><a href="/#vpn-compare">VPN Comparison</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="/en/legal/privacy-policy/">Privacy Policy</a><a href="/en/legal/terms/">Terms of Use</a><a href="/en/legal/affiliate-disclosure/">Affiliate Disclosure</a><a href="/en/legal/contact/">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/es/" style="font-size:13px;color:var(--t3);text-decoration:none;">🇪🇸 Español</a>
+        <span style="font-size:13px;color:var(--cyan);">🇺🇸 English</span>
+        <a href="/fr/" style="font-size:13px;color:var(--t3);text-decoration:none;">🇫🇷 Français</a>
+      </div>
+      <div class="footer-legal"><a href="/en/legal/privacy-policy/">Privacy</a><a href="/en/legal/terms/">Terms</a><a href="/en/legal/affiliate-disclosure/">Affiliates</a><a href="/en/legal/contact/">Contact</a></div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
