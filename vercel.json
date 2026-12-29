@@ -48,6 +48,11 @@
   ],
   "redirects": [
     {
+      "source": "/vpn/",
+      "destination": "/#vpn-compare",
+      "permanent": true
+    },
+    {
       "source": "/vpn",
       "destination": "/#vpn-compare",
       "permanent": true
