@@ -27,6 +27,7 @@
   <url><loc>https://yesmyip.com/blog/is-public-wifi-safe/</loc><priority>0.7</priority></url>
   <url><loc>https://yesmyip.com/blog/what-is-a-vpn-kill-switch/</loc><priority>0.7</priority></url>
   <url><loc>https://yesmyip.com/blog/does-a-vpn-slow-down-internet/</loc><priority>0.7</priority></url>
+  <url><loc>https://yesmyip.com/blog/vpn-vs-tor/</loc><priority>0.7</priority></url>
   <url><loc>https://yesmyip.com/es/blog/que-es-una-vpn/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/es/blog/mejores-vpn-netflix-2026/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/es/blog/mi-vpn-funciona/</loc><priority>0.6</priority></url>
@@ -47,6 +48,7 @@
   <url><loc>https://yesmyip.com/es/blog/es-seguro-el-wifi-publico/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/es/blog/que-es-un-kill-switch-de-vpn/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/es/blog/una-vpn-ralentiza-internet/</loc><priority>0.6</priority></url>
+  <url><loc>https://yesmyip.com/es/blog/vpn-vs-tor/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/quest-ce-quun-vpn/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/meilleurs-vpn-netflix-2026/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/mon-vpn-fonctionne/</loc><priority>0.6</priority></url>
@@ -67,6 +69,7 @@
   <url><loc>https://yesmyip.com/fr/blog/le-wifi-public-est-il-sur/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/quest-ce-quun-kill-switch-vpn/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/fr/blog/un-vpn-ralentit-il-internet/</loc><priority>0.6</priority></url>
+  <url><loc>https://yesmyip.com/fr/blog/vpn-vs-tor/</loc><priority>0.6</priority></url>
   <url><loc>https://yesmyip.com/tools/ip-lookup/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yesmyip.com/newsletter/issue-001/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
